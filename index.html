@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drake's Africa — January 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #080705;
+  --charcoal: #141210;
+  --dark: #1C1A16;
+  --mid: #2E2A22;
+  --warm: #3D3830;
+  --ochre: #D4873C;
+  --gold: #E8B84B;
+  --dust: #C4A882;
+  --pale: #F0E6D3;
+  --white: #FAF7F2;
+  --sage: #6B8B5E;
+  --rust: #B84A2E;
+  --sky: #4A8BA8;
+  --deep-green: #2D5A3D;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--night);
+  color: var(--pale);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(8,7,5,0.2) 0%,
+    rgba(8,7,5,0.5) 50%,
+    rgba(8,7,5,0.95) 100%
+  );
+  z-index: 1;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1800&q=80');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 16vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  text-shadow: 0 4px 60px rgba(0,0,0,0.8);
+}
+
+.hero-title .accent { color: var(--gold); }
+
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 300;
+  color: var(--dust);
+  letter-spacing: 0.05em;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.hero-stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dust);
+  opacity: 0.7;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  animation: scrollBounce 2s ease-in-out infinite;
+  cursor: pointer;
+}
+.hero-scroll span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; }
+@keyframes scrollBounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ═══ NAV TABS ═══ */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,7,5,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,135,60,0.2);
+}
+
+.nav-inner {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  flex-shrink: 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  opacity: 0.6;
+}
+
+.nav-tab:hover { color: var(--pale); opacity: 0.9; }
+.nav-tab.active {
+  color: var(--ochre);
+  border-bottom-color: var(--ochre);
+  opacity: 1;
+}
+
+/* ═══ SECTIONS ═══ */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ═══ DAY PAGE LAYOUT ═══ */
+.day-page {
+  min-height: 100vh;
+}
+
+.day-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.day-hero-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: heroZoom 25s ease-in-out infinite alternate;
+}
+
+.day-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,7,5,0.1) 0%, rgba(8,7,5,0.85) 100%);
+}
+
+.day-hero-content {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3rem;
+  right: 3rem;
+}
+
+.day-chapter {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 2px;
+}
+
+.ch-travel  { background: var(--warm); color: var(--dust); }
+.ch-cape    { background: var(--sage); color: white; }
+.ch-safari  { background: var(--rust); color: white; }
+.ch-falls   { background: var(--sky);  color: white; }
+.ch-gorilla { background: var(--deep-green); color: white; }
+
+.day-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.9;
+  color: var(--white);
+  text-shadow: 0 2px 30px rgba(0,0,0,0.7);
+}
+
+.day-hero-title .accent { color: var(--gold); }
+
+.day-days {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dust);
+  opacity: 0.75;
+}
+
+/* ═══ DAY BODY ═══ */
+.day-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 3rem 5rem;
+}
+
+.day-intro {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--dust);
+  max-width: 720px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.day-intro strong { color: var(--pale); font-weight: 500; }
+
+/* photo grid */
+.photo-grid {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 3rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.photo-grid.grid-2 { grid-template-columns: 1fr 1fr; }
+.photo-grid.grid-3 { grid-template-columns: 2fr 1fr 1fr; }
+.photo-grid.grid-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px; }
+.photo-grid.grid-1 { grid-template-columns: 1fr; }
+
+.photo-cell {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  cursor: pointer;
+}
+
+.photo-cell.tall { grid-row: span 2; }
+
+.photo-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.photo-cell:hover img { transform: scale(1.05); }
+
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.6rem 0.8rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+/* activities */
+.activities-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--pale);
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.act-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 4px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.act-item:hover { background: var(--mid); border-color: rgba(212,135,60,0.3); }
+
+.act-item.must {
+  background: rgba(212,135,60,0.1);
+  border-color: rgba(212,135,60,0.35);
+}
+
+.act-emoji { font-size: 1.5rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
+
+.act-text {}
+.act-name { font-size: 0.88rem; font-weight: 500; color: var(--pale); margin-bottom: 0.2rem; }
+.act-name .must-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--ochre);
+  color: var(--night);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.act-desc { font-size: 0.78rem; color: var(--dust); opacity: 0.8; line-height: 1.5; }
+
+/* moment box */
+.moment-box {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 100%);
+  border: 1px solid rgba(212,135,60,0.3);
+  border-left: 4px solid var(--ochre);
+  padding: 1.5rem 2rem;
+  margin-bottom: 3rem;
+  max-width: 680px;
+}
+
+.moment-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.moment-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--pale);
+}
+
+/* wildlife cards */
+.wildlife-section { margin-bottom: 3rem; }
+.section-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(212,135,60,0.2);
+}
+
+.wildlife-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.animal-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+
+.animal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.animal-card:hover img { transform: scale(1.08); }
+
+.animal-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0,0,0,0.85) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.animal-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  color: white;
+  line-height: 1;
+}
+.animal-name span {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  margin-top: 0.15rem;
+}
+
+/* ═══ SUMMARY PAGE ═══ */
+.summary-page { padding: 0 0 6rem; }
+
+.summary-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 360px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1800&q=80');
+  background-size: cover;
+  background-position: center;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+.summary-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8,7,5,0.65);
+}
+
+.summary-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.summary-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 0.9;
+  color: var(--white);
+}
+.summary-hero-title .accent { color: var(--gold); }
+
+.summary-hero-sub {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--dust);
+  letter-spacing: 0.08em;
+}
+
+.summary-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 3rem 0;
+}
+
+/* stats strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 4rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.stat-cell {
+  background: var(--dark);
+  padding: 1.75rem 1rem;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dust);
+  opacity: 0.6;
+  margin-top: 0.3rem;
+  display: block;
+  line-height: 1.4;
+}
+
+/* countries */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.country-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 240px;
+  cursor: pointer;
+}
+
+.country-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.country-card:hover img { transform: scale(1.05); }
+
+.country-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, rgba(0,0,0,0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+
+.country-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: white;
+  line-height: 1;
+}
+
+.country-days {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+
+.country-bullets {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.country-bullet {
+  font-size: 0.65rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  color: white;
+}
+
+/* big moments */
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.moment-card {
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.moment-card:hover { border-color: rgba(212,135,60,0.4); }
+
+.moment-img {
+  height: 200px;
+  overflow: hidden;
+}
+
+.moment-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.moment-card:hover .moment-img img { transform: scale(1.06); }
+
+.moment-body { padding: 1.25rem 1.5rem; }
+.moment-num {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.moment-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--pale);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+
+.moment-desc {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--dust);
+  opacity: 0.8;
+}
+
+/* all animals wall */
+.animals-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  margin-bottom: 4rem;
+}
+
+.wall-cell {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.wall-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.wall-cell:hover img { transform: scale(1.1); }
+
+.wall-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 500;
+}
+
+/* letter from dad */
+.dad-letter {
+  background: var(--dark);
+  border-left: 4px solid var(--ochre);
+  padding: 2.5rem 3rem;
+  max-width: 760px;
+  margin: 0 auto 4rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.dad-letter-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.dad-letter p {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--dust);
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.dad-letter p strong { color: var(--pale); font-weight: 500; }
+
+.dad-letter-sign {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--ochre);
+  margin-top: 1rem;
+}
+
+/* closing quote */
+.closing {
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212,135,60,0.08) 0%, transparent 70%);
+}
+
+.closing-quote {
+  position: relative;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--pale);
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.5;
+}
+
+.closing-cite {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .day-hero-content { left: 1.5rem; right: 1.5rem; bottom: 1.5rem; }
+  .day-body { padding: 2rem 1.5rem 4rem; }
+  .photo-grid.grid-3 { grid-template-columns: 1fr 1fr; }
+  .photo-grid.grid-3 .photo-cell:first-child { grid-column: span 2; }
+  .summary-body { padding: 2rem 1.5rem 0; }
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+  .countries-grid { grid-template-columns: 1fr; }
+  .moments-grid { grid-template-columns: 1fr; }
+  .animals-wall { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .dad-letter { padding: 1.5rem 1.5rem; }
+  .act-list { grid-template-columns: 1fr; }
+}
+
+/* fade in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero" id="top">
+  <div class="hero-img"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Walsh Family COAT Trip · Father &amp; Son</div>
+    <div class="hero-title">
+      DRAKE'S<br><span class="accent">AFRICA</span>
+    </div>
+    <div class="hero-sub">January 2027 &nbsp;·&nbsp; A Journey Built to Change You</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Days</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">Countries</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Big Animals</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">1</span><span class="hero-stat-label">Hour with Gorillas</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.querySelector('.nav-wrap').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</div>
+
+<!-- ══════════ NAV TABS ══════════ -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showTab('summary')">🌍 Overview</button>
+    <button class="nav-tab" onclick="showTab('day1')">✈ Days 1–2 · Fly Out</button>
+    <button class="nav-tab" onclick="showTab('day3')">🌊 Days 3–5 · Cape Town</button>
+    <button class="nav-tab" onclick="showTab('day6')">🦁 Days 6–9 · Safari</button>
+    <button class="nav-tab" onclick="showTab('day10')">💧 Days 10–11 · Victoria Falls</button>
+    <button class="nav-tab" onclick="showTab('day12')">🦍 Days 12–13 · Gorillas</button>
+    <button class="nav-tab" onclick="showTab('day14')">🏠 Day 14 · Home</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: SUMMARY / OVERVIEW
+══════════════════════════════════════════ -->
+<div class="section active" id="section-summary">
+  <div class="summary-page">
+
+    <div class="summary-hero">
+      <div class="summary-hero-bg"></div>
+      <div class="summary-hero-overlay"></div>
+      <div class="summary-hero-content">
+        <div class="summary-hero-title">THE TRIP<br><span class="accent">OF A LIFETIME</span></div>
+        <div class="summary-hero-sub">Cape Town · Kruger · Victoria Falls · Bwindi Uganda</div>
+      </div>
+    </div>
+
+    <div class="summary-body">
+
+      <!-- LETTER FROM DAD -->
+      <div class="dad-letter fade-in">
+        <div class="dad-letter-label">A note before we begin — for Drake</div>
+        <p>This trip has been a long time coming. Not just in the months of planning, but in what it represents — you stepping into a new season, and the two of us doing it together somewhere extraordinary.</p>
+        <p>We're going to <strong>chase lions at dawn</strong>, stand at the edge of one of the world's greatest waterfalls, climb through mountain jungle, and sit a few metres from gorillas in the wild. There will be moments that will stop you cold — moments you'll still be telling your own kids about.</p>
+        <p>But the conversations we have in between? <strong>Those are the real reason we're going.</strong></p>
+        <div class="dad-letter-sign">— Dad</div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-strip fade-in">
+        <div class="stat-cell"><span class="stat-num">12</span><span class="stat-label">Days in Africa</span></div>
+        <div class="stat-cell"><span class="stat-num">4</span><span class="stat-label">Countries</span></div>
+        <div class="stat-cell"><span class="stat-num">5</span><span class="stat-label">Big Five Animals</span></div>
+        <div class="stat-cell"><span class="stat-num">1</span><span class="stat-label">Hour with Gorillas</span></div>
+        <div class="stat-cell"><span class="stat-num">108m</span><span class="stat-label">Victoria Falls Drop</span></div>
+        <div class="stat-cell"><span class="stat-num">∞</span><span class="stat-label">Memories</span></div>
+      </div>
+
+      <!-- COUNTRIES -->
+      <div class="section-label fade-in">4 Countries · 1 Journey</div>
+      <div class="countries-grid fade-in">
+        <div class="country-card">
+          <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=900&q=80" alt="Cape Town">
+          <div class="country-overlay">
+            <div class="country-name">South Africa</div>
+            <div class="country-days">Days 3–9 · Cape Town + Kruger</div>
+            <div class="country-bullets">
+              <span class="country-bullet">Table Mountain</span>
+              <span class="country-bullet">Shark Cage Diving</span>
+              <span class="country-bullet">Big 5 Safari</span>
+            </div>
+          </div>
+        </div>
+        <div class="country-card">
+          <img src="https://images.unsplash.com/photo-1583087253289-4661e88e3517?w=900&q=80" alt="Victoria Falls">
+          <div class="country-overlay">
+            <div class="country-name">Zimbabwe</div>
+            <div class="country-days">Days 10–11 · Victoria Falls</div>
+            <div class="country-bullets">
+              <span class="country-bullet">The Smoke That Thunders</span>
+              <span class="country-bullet">Zambezi Sunset Cruise</span>
+              <span class="country-bullet">Devil's Pool</span>
+            </div>
+          </div>
+        </div>
+        <div class="country-card">
+          <img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=900&q=80" alt="Gorilla Uganda">
+          <div class="country-overlay">
+            <div class="country-name">Uganda</div>
+            <div class="country-days">Days 12–13 · Bwindi Forest</div>
+            <div class="country-bullets">
+              <span class="country-bullet">Mountain Gorilla Trek</span>
+              <span class="country-bullet">Impenetrable Forest</span>
+              <span class="country-bullet">Silverback Encounter</span>
+            </div>
+          </div>
+        </div>
+        <div class="country-card">
+          <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=900&q=80" alt="Australia departure">
+          <div class="country-overlay">
+            <div class="country-name">Australia</div>
+            <div class="country-days">Start + End · Brisbane</div>
+            <div class="country-bullets">
+              <span class="country-bullet">Home base</span>
+              <span class="country-bullet">Long haul flights</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 BIG MOMENTS -->
+      <div class="section-label fade-in">The 4 Moments You'll Never Forget</div>
+      <div class="moments-grid fade-in">
+        <div class="moment-card">
+          <div class="moment-img">
+            <img src="https://images.unsplash.com/photo-1504173010664-32509107de5f?w=800&q=80" alt="Lion">
+          </div>
+          <div class="moment-body">
+            <div class="moment-num">Moment 01</div>
+            <div class="moment-title">Your First Lion at Dawn</div>
+            <div class="moment-desc">Open vehicle. Before sunrise. The tracker signals. You round a bend and she's metres away, lying on the road. Nothing separates you. You won't breathe. Your whole body will know this is completely real.</div>
+          </div>
+        </div>
+        <div class="moment-card">
+          <div class="moment-img">
+            <img src="https://images.unsplash.com/photo-1583087253289-4661e88e3517?w=800&q=80" alt="Victoria Falls">
+          </div>
+          <div class="moment-body">
+            <div class="moment-num">Moment 02</div>
+            <div class="moment-title">Standing at Victoria Falls</div>
+            <div class="moment-desc">You hear it before you see it. Then the mist soaks you from 500m away. Then you're standing at the edge of the largest waterfall on Earth. The roar is so loud you have to shout to be heard.</div>
+          </div>
+        </div>
+        <div class="moment-card">
+          <div class="moment-img">
+            <img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=800&q=80" alt="Gorilla">
+          </div>
+          <div class="moment-body">
+            <div class="moment-num">Moment 03</div>
+            <div class="moment-title">Eyes on a Mountain Gorilla</div>
+            <div class="moment-desc">After hours in the jungle, the tracker stops. Points. A silverback three times your size turns and looks right at you. He's completely unafraid. This is the moment most people describe as the most powerful of their lives.</div>
+          </div>
+        </div>
+        <div class="moment-card">
+          <div class="moment-img">
+            <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=800&q=80" alt="Great White Shark">
+          </div>
+          <div class="moment-body">
+            <div class="moment-num">Moment 04</div>
+            <div class="moment-title">In the Cage with a Great White</div>
+            <div class="moment-desc">Gansbaai, South Africa — the Great White capital of the world. You drop into a cage in the open ocean. A 4-metre shark circles past you. This is not a zoo. This is not a screen. This is real.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL ANIMALS WALL -->
+      <div class="section-label fade-in">Animals You'll See</div>
+      <div class="animals-wall fade-in">
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1504173010664-32509107de5f?w=400&q=80" alt="Lion"><div class="wall-label">Lion</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1581852017103-68ac65514cf7?w=400&q=80" alt="Elephant"><div class="wall-label">Elephant</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1525382455947-f319bc5f166f?w=400&q=80" alt="Leopard"><div class="wall-label">Leopard</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1570044828524-5e0de4aba6ba?w=400&q=80" alt="Rhino"><div class="wall-label">Rhino</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=400&q=80" alt="Gorilla"><div class="wall-label">Gorilla</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=400&q=80" alt="Great White Shark"><div class="wall-label">Great White Shark</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=400&q=80" alt="Penguin"><div class="wall-label">African Penguin</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1547754641-6729c8b23e70?w=400&q=80" alt="Giraffe"><div class="wall-label">Giraffe</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1612025895052-46b48a1e5da4?w=400&q=80" alt="Hippo"><div class="wall-label">Hippo</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1598971457999-ca4ef48a9a71?w=400&q=80" alt="Zebra"><div class="wall-label">Zebra</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?w=400&q=80" alt="Buffalo"><div class="wall-label">Cape Buffalo</div></div>
+        <div class="wall-cell"><img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=400&q=80" alt="Cheetah"><div class="wall-label">Cheetah</div></div>
+      </div>
+
+      <!-- CLOSING QUOTE -->
+      <div class="closing fade-in">
+        <div class="closing-quote">"The world is big and I want to have a good look at it before it gets dark."</div>
+        <div class="closing-cite">— John Muir</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAYS 1-2 · FLY OUT
+══════════════════════════════════════════ -->
+<div class="section" id="section-day1">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-travel">Chapter 1 · The Journey Out</span>
+        <div class="day-hero-title">THE LONG<br><span class="accent">HAUL</span></div>
+        <div class="day-days">Days 1–2 &nbsp;·&nbsp; Brisbane → Cape Town &nbsp;·&nbsp; ~24 hrs travel</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">You depart Brisbane International. Emirates via Dubai or Qatar via Doha — two of the world's great connecting airports. Twenty-something hours of travel, bad movies, and a slowly growing realisation that <strong>something real is actually happening.</strong> You land in Cape Town and step off the plane into African air for the first time. That's the moment it begins.</p>
+      <div class="photo-grid grid-2 fade-in">
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80" alt="Long haul flight"><div class="photo-caption">Long haul — somewhere over the Indian Ocean</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=900&q=80" alt="Cape Town arrival"><div class="photo-caption">First view of Cape Town</div></div>
+      </div>
+      <div class="activities-title fade-in">What happens</div>
+      <div class="act-list fade-in">
+        <div class="act-item"><div class="act-emoji">✈</div><div class="act-text"><div class="act-name">Depart Brisbane</div><div class="act-desc">BNE International — probably an evening departure to catch the overnight to the Middle East</div></div></div>
+        <div class="act-item"><div class="act-emoji">🔁</div><div class="act-text"><div class="act-name">Connection via Dubai or Doha</div><div class="act-desc">Emirates or Qatar Airways hub. A few hours layover — these airports are massive</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🛬</div><div class="act-text"><div class="act-name">Land in Cape Town <span class="must-tag">First!</span></div><div class="act-desc">Cape Town International (CPT). Clear immigration. Transfer to hotel. First night on African soil.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🏨</div><div class="act-text"><div class="act-name">Check in · recover</div><div class="act-desc">Eat something real, sleep, and let the jetlag fight begin</div></div></div>
+      </div>
+      <div class="moment-box fade-in">
+        <div class="moment-label">The moment</div>
+        <div class="moment-text">Somewhere over the Indian Ocean it hits — you're actually going. By the time you land, Africa is no longer a word on a screen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAYS 3-5 · CAPE TOWN
+══════════════════════════════════════════ -->
+<div class="section" id="section-day3">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-cape">Chapter 2 · Excitement &amp; Exploration</span>
+        <div class="day-hero-title">CAPE<br><span class="accent">TOWN</span></div>
+        <div class="day-days">Days 3–5 &nbsp;·&nbsp; Cape Town, South Africa &nbsp;·&nbsp; 3 nights</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">Cape Town is one of the most jaw-dropping cities on earth. Table Mountain looks down over everything. The Atlantic and Indian Oceans crash on both sides. African penguins waddle around on the beach. And in the cold, shark-rich waters off Gansbaai — <strong>the Great White capital of the world</strong> — you can drop into a cage in the open ocean with a 4-metre great white circling past you. Three days here. All of it spectacular.</p>
+
+      <div class="photo-grid grid-3 fade-in">
+        <div class="photo-cell tall"><img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=900&q=80" alt="Table Mountain"><div class="photo-caption">Table Mountain from the city</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=700&q=80" alt="Great White Shark"><div class="photo-caption">Great White Shark · Gansbaai</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700&q=80" alt="African Penguins"><div class="photo-caption">African Penguins · Boulders Beach</div></div>
+      </div>
+
+      <div class="section-label fade-in">Activities — Cape Town</div>
+      <div class="act-list fade-in">
+        <div class="act-item must"><div class="act-emoji">🏔</div><div class="act-text"><div class="act-name">Table Mountain <span class="must-tag">Must Do</span></div><div class="act-desc">Cable car to the top. The whole city, both oceans, and the peninsula stretching south below you.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🦈</div><div class="act-text"><div class="act-name">Shark Cage Diving <span class="must-tag">Must Do</span></div><div class="act-desc">Gansbaai — 2hrs from Cape Town. Drop into a cage in the open ocean. Great White sharks. Not a zoo. This is real.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🐧</div><div class="act-text"><div class="act-name">Boulders Beach Penguins</div><div class="act-desc">African penguins on a beach. Hundreds of them. Totally wild. Completely unexpected.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🌊</div><div class="act-text"><div class="act-name">Cape Peninsula Drive</div><div class="act-desc">One of the great coastal drives on earth. Cape Point, Chapman's Peak, two oceans meeting.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🌍</div><div class="act-text"><div class="act-name">Cape of Good Hope</div><div class="act-desc">The southwestern tip of Africa. You're standing at the edge of a continent.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🛥</div><div class="act-text"><div class="act-name">V&amp;A Waterfront</div><div class="act-desc">Harbour, food, seals on the dock, mountain views. Good first evening spot.</div></div></div>
+      </div>
+
+      <div class="wildlife-section fade-in">
+        <div class="section-label">Wildlife you'll encounter</div>
+        <div class="wildlife-grid">
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=500&q=80" alt="Great White"><div class="animal-overlay"><div class="animal-name">Great White<span>The real deal. Open ocean.</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=500&q=80" alt="Penguin"><div class="animal-overlay"><div class="animal-name">African Penguin<span>Boulders Beach</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1560275619-4662e36fa65c?w=500&q=80" alt="Cape Fur Seal"><div class="animal-overlay"><div class="animal-name">Cape Fur Seal<span>V&amp;A Waterfront docks</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="moment-box fade-in">
+        <div class="moment-label">The defining Cape Town moment</div>
+        <div class="moment-text">You're in a cage. Cold ocean water. A great white shark the size of a car glides past, eye level, close enough to touch. You are completely, totally alive.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAYS 6-9 · SAFARI
+══════════════════════════════════════════ -->
+<div class="section" id="section-day6">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1504173010664-32509107de5f?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-safari">Chapter 3 · Presence &amp; Perspective</span>
+        <div class="day-hero-title">THE BIG<br><span class="accent">FIVE</span></div>
+        <div class="day-days">Days 6–9 &nbsp;·&nbsp; Kruger Region, South Africa &nbsp;·&nbsp; 3 nights</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">The centrepiece of the trip. Three nights in Greater Kruger — one of the greatest wildlife areas on the planet. <strong>Up before sunrise every morning.</strong> Into an open 4x4, ranger and tracker in front. The predators are still active, the light is extraordinary, and the bush is alive. You will see lions. You will almost certainly see leopards. Elephants will cross the road in front of you. At night, around the campfire, with hyenas calling from the dark — this is where we talk. No phones. No noise. Just Africa and the two of us.</p>
+
+      <div class="photo-grid grid-4 fade-in">
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1504173010664-32509107de5f?w=800&q=80" alt="Lions"><div class="photo-caption">Lions · Greater Kruger</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1581852017103-68ac65514cf7?w=800&q=80" alt="Elephant"><div class="photo-caption">Elephant herd at waterhole</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1525382455947-f319bc5f166f?w=800&q=80" alt="Leopard"><div class="photo-caption">Leopard · dusk sighting</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1570044828524-5e0de4aba6ba?w=800&q=80" alt="Rhino"><div class="photo-caption">White Rhino</div></div>
+      </div>
+
+      <div class="section-label fade-in">The Big Five — you'll see them all</div>
+      <div class="wildlife-grid fade-in">
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1504173010664-32509107de5f?w=500&q=80" alt="Lion"><div class="animal-overlay"><div class="animal-name">Lion<span>Apex predator · king</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1581852017103-68ac65514cf7?w=500&q=80" alt="Elephant"><div class="animal-overlay"><div class="animal-name">Elephant<span>The biggest land animal</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1525382455947-f319bc5f166f?w=500&q=80" alt="Leopard"><div class="animal-overlay"><div class="animal-name">Leopard<span>Ghost of the bush</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1570044828524-5e0de4aba6ba?w=500&q=80" alt="Rhino"><div class="animal-overlay"><div class="animal-name">Rhino<span>Critically endangered</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?w=500&q=80" alt="Buffalo"><div class="animal-overlay"><div class="animal-name">Cape Buffalo<span>Most dangerous of the five</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1547754641-6729c8b23e70?w=500&q=80" alt="Giraffe"><div class="animal-overlay"><div class="animal-name">Giraffe<span>Tallest animal on earth</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1598971457999-ca4ef48a9a71?w=500&q=80" alt="Zebra"><div class="animal-overlay"><div class="animal-name">Zebra<span>No two patterns the same</span></div></div></div>
+        <div class="animal-card"><img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=500&q=80" alt="Cheetah"><div class="animal-overlay"><div class="animal-name">Cheetah<span>0–100 km/h in 3 seconds</span></div></div></div>
+      </div>
+
+      <div class="act-list fade-in" style="margin-top:2rem">
+        <div class="act-item must"><div class="act-emoji">🌅</div><div class="act-text"><div class="act-name">Pre-dawn game drives <span class="must-tag">Both days</span></div><div class="act-desc">5am wake. In the vehicle by 5:30. Into the bush as the sun comes up. This is when it happens.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🌙</div><div class="act-text"><div class="act-name">Dusk + spotlight night drives <span class="must-tag">Both nights</span></div><div class="act-desc">The bush at night is different. Leopards on the move. Eyes glowing in the spotlight. Hyenas. Wild dogs.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🚶</div><div class="act-text"><div class="act-name">Bush walk with armed ranger</div><div class="act-desc">On foot. No vehicle. The tracker reads signs — footprints, broken branches, fresh dung. You feel the bush differently.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🔥</div><div class="act-text"><div class="act-name">Campfire evenings</div><div class="act-desc">Every night. Fire lit. The dark beyond is alive. This is where the real conversations happen.</div></div></div>
+      </div>
+
+      <div class="moment-box fade-in">
+        <div class="moment-label">The moment</div>
+        <div class="moment-text">You round a bend before sunrise and a lioness is metres from the vehicle, lying in the road. Nothing separates you. You don't breathe. Your whole body knows this is completely different from anything you've seen before.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAYS 10-11 · VICTORIA FALLS
+══════════════════════════════════════════ -->
+<div class="section" id="section-day10">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1583087253289-4661e88e3517?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-falls">Chapter 4 · Awe &amp; Humility</span>
+        <div class="day-hero-title">VICTORIA<br><span class="accent">FALLS</span></div>
+        <div class="day-days">Days 10–11 &nbsp;·&nbsp; Zimbabwe &nbsp;·&nbsp; 2 nights &nbsp;·&nbsp; Mosi-oa-Tunya</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">The local name is <strong>Mosi-oa-Tunya</strong> — "the smoke that thunders." You'll understand why the moment you arrive. The mist rises so high you can see it from kilometres away. The Zambezi River drops <strong>108 metres</strong> — the largest waterfall on earth by total volume. The spray soaks you from hundreds of metres away. You will feel genuinely small. Standing next to something this powerful, you understand the scale of this planet in a way you never could from a photo.</p>
+
+      <div class="photo-grid grid-3 fade-in">
+        <div class="photo-cell tall"><img src="https://images.unsplash.com/photo-1583087253289-4661e88e3517?w=900&q=80" alt="Victoria Falls"><div class="photo-caption">Victoria Falls — 108 metre drop</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1612025895052-46b48a1e5da4?w=700&q=80" alt="Hippos Zambezi"><div class="photo-caption">Hippos · Zambezi River</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=700&q=80" alt="Devil's Pool Victoria Falls"><div class="photo-caption">Devil's Pool — edge of the falls</div></div>
+      </div>
+
+      <div class="act-list fade-in">
+        <div class="act-item must"><div class="act-emoji">💧</div><div class="act-text"><div class="act-name">Walk the full falls <span class="must-tag">Must Do</span></div><div class="act-desc">1.7km of viewpoints on the Zimbabwe side. You get completely drenched in the spray. Bring a change of clothes.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🌅</div><div class="act-text"><div class="act-name">Sunset Zambezi River cruise <span class="must-tag">Must Do</span></div><div class="act-desc">Hippos, elephants on the banks, crocodiles, African fish eagles. The river turns gold. One of Africa's great evenings.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🏊</div><div class="act-text"><div class="act-name">Devil's Pool — if available</div><div class="act-desc">A natural rock pool at the very edge of the falls. You swim to the lip and look straight down 108 metres. Check January water levels — may not be accessible.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🚁</div><div class="act-text"><div class="act-name">Helicopter flight over the falls</div><div class="act-desc">15 minutes. The whole falls from above. ~$150–200 per person. Worth every cent.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🌉</div><div class="act-text"><div class="act-name">Victoria Falls Bridge</div><div class="act-desc">The historic bridge between Zimbabwe and Zambia. Bungee jumping available from the middle if you're brave enough.</div></div></div>
+      </div>
+
+      <div class="wildlife-section fade-in">
+        <div class="section-label">Wildlife on the Zambezi</div>
+        <div class="wildlife-grid">
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1612025895052-46b48a1e5da4?w=500&q=80" alt="Hippo"><div class="animal-overlay"><div class="animal-name">Hippo<span>Africa's most dangerous animal</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1581852017103-68ac65514cf7?w=500&q=80" alt="Elephant"><div class="animal-overlay"><div class="animal-name">Elephant<span>On the riverbank at dusk</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&q=80" alt="Crocodile"><div class="animal-overlay"><div class="animal-name">Crocodile<span>Nile Croc · Zambezi</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="moment-box fade-in">
+        <div class="moment-label">The moment</div>
+        <div class="moment-text">You're standing at the edge of the walkway, completely soaked in spray, and the roar is so loud you literally cannot hear each other speak. The river is disappearing over a cliff and the mist rises hundreds of metres above you. You feel the smallness. That's the whole point.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAYS 12-13 · GORILLAS
+══════════════════════════════════════════ -->
+<div class="section" id="section-day12">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1568454537842-d933259bb258?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-gorilla">Chapter 5 · Depth &amp; Transformation</span>
+        <div class="day-hero-title">INTO THE<br><span class="accent">JUNGLE</span></div>
+        <div class="day-days">Days 12–13 &nbsp;·&nbsp; Bwindi Impenetrable Forest, Uganda &nbsp;·&nbsp; 2 nights</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">This is the defining moment of the entire trip. Bwindi Impenetrable Forest in southwest Uganda is one of the last places on Earth where mountain gorillas live in the wild. <strong>Only about 1,000 remain on the planet.</strong> You wake early. Briefing at park headquarters. Then the trek begins — steep, dense, muddy, hard. The forest is ancient. It could take one hour to find them. It could take six. And then the tracker stops. Points. And there they are. A family of mountain gorillas, metres away. A silverback the size of a small car. Young ones tumbling around. They look at you. You look at them. <strong>You are given exactly one hour.</strong> Most people cry. Nearly everyone calls it the most powerful wildlife experience of their lives. Only a few thousand people a year get this permit. We will be two of them.</p>
+
+      <div class="photo-grid grid-3 fade-in">
+        <div class="photo-cell tall"><img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=900&q=80" alt="Mountain Gorilla"><div class="photo-caption">Mountain gorilla · Bwindi Forest</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?w=700&q=80" alt="Bwindi Forest"><div class="photo-caption">Bwindi Impenetrable Forest</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1603644448048-1b8d7ef0e56e?w=700&q=80" alt="Baby Gorilla"><div class="photo-caption">Baby gorilla — the young ones come close</div></div>
+      </div>
+
+      <div class="act-list fade-in">
+        <div class="act-item must"><div class="act-emoji">🦍</div><div class="act-text"><div class="act-name">Gorilla trek + 1 hour encounter <span class="must-tag">The Moment</span></div><div class="act-desc">Trek through dense mountain jungle. Find a wild gorilla family. Spend one hour with them. This is why you came.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🎫</div><div class="act-text"><div class="act-name">Gorilla permit ($800 USD each) <span class="must-tag">Book Now</span></div><div class="act-desc">Non-refundable. Limited to 8 trekkers per gorilla family per day. January 2027 dates filling fast.</div></div></div>
+        <div class="act-item"><div class="act-emoji">👣</div><div class="act-text"><div class="act-name">Hire a porter at the trailhead</div><div class="act-desc">Strongly recommended. They carry your pack, support you on steep terrain, earn income for local community. $15–20.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🐒</div><div class="act-text"><div class="act-name">Chimpanzee tracking (optional)</div><div class="act-desc">If you want to extend a day — chimp tracking in Kibale Forest is a powerful additional experience.</div></div></div>
+        <div class="act-item"><div class="act-emoji">🏘</div><div class="act-text"><div class="act-name">Batwa community visit</div><div class="act-desc">The indigenous Batwa people were the original forest inhabitants. A short visit puts the conservation story in full context.</div></div></div>
+      </div>
+
+      <div class="wildlife-section fade-in">
+        <div class="section-label">The gorilla family</div>
+        <div class="wildlife-grid">
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=500&q=80" alt="Silverback"><div class="animal-overlay"><div class="animal-name">Silverback<span>3x your size · completely calm</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1603644448048-1b8d7ef0e56e?w=500&q=80" alt="Baby Gorilla"><div class="animal-overlay"><div class="animal-name">Baby Gorilla<span>They come right up to you</span></div></div></div>
+          <div class="animal-card"><img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?w=500&q=80" alt="Forest"><div class="animal-overlay"><div class="animal-name">Bwindi Forest<span>Ancient · dense · alive</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="moment-box fade-in">
+        <div class="moment-label">The defining moment of the entire trip</div>
+        <div class="moment-text">A silverback three times your size turns and looks directly at you. He's completely unafraid. One of the young ones comes close enough that you have to slowly back away. They go about their lives. You stand there, completely overwhelmed, in the middle of an ancient forest in Uganda, watching the most powerful wildlife encounter most people will ever have. Most people describe this as the moment everything changes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION: DAY 14 · HOME
+══════════════════════════════════════════ -->
+<div class="section" id="section-day14">
+  <div class="day-page">
+    <div class="day-hero">
+      <div class="day-hero-img" style="background-image:url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1600&q=80')"></div>
+      <div class="day-hero-overlay"></div>
+      <div class="day-hero-content">
+        <span class="day-chapter ch-travel">Chapter 6 · The Return</span>
+        <div class="day-hero-title">HEADING<br><span class="accent">HOME</span></div>
+        <div class="day-days">Days 13–14 &nbsp;·&nbsp; Entebbe → Brisbane &nbsp;·&nbsp; Already different</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <p class="day-intro fade-in">Depart Entebbe International. Long haul via Nairobi or Dubai back to Brisbane. The flight home is different to the flight there. <strong>You're not the same two people who left.</strong> You've stood on top of Table Mountain. You've been in a cage with a great white. You've seen lions at dawn and stood next to one of the seven natural wonders of the world. You've trekked through an ancient African jungle and sat with mountain gorillas. You come home to family, to ordinary life — but carrying something that doesn't leave.</p>
+
+      <div class="photo-grid grid-2 fade-in">
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=900&q=80" alt="African sunset"><div class="photo-caption">Last light in Africa</div></div>
+        <div class="photo-cell"><img src="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=900&q=80" alt="Return flight"><div class="photo-caption">The long flight home — with stories to tell</div></div>
+      </div>
+
+      <div class="section-label fade-in">Everything you did</div>
+      <div class="act-list fade-in">
+        <div class="act-item must"><div class="act-emoji">🏔</div><div class="act-text"><div class="act-name">Stood on top of Table Mountain</div><div class="act-desc">Cape Town, South Africa</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🦈</div><div class="act-text"><div class="act-name">Cage dived with Great White Sharks</div><div class="act-desc">Gansbaai — Great White capital of the world</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🐧</div><div class="act-text"><div class="act-name">Walked with African penguins</div><div class="act-desc">Boulders Beach, Cape Peninsula</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🦁</div><div class="act-text"><div class="act-name">Saw the Big Five on safari</div><div class="act-desc">Greater Kruger — Sabi Sands / Timbavati</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🔥</div><div class="act-text"><div class="act-name">Spent nights around the campfire in the bush</div><div class="act-desc">With hyenas calling in the dark</div></div></div>
+        <div class="act-item must"><div class="act-emoji">💧</div><div class="act-text"><div class="act-name">Stood at Victoria Falls</div><div class="act-desc">108 metres. Completely soaked in spray.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🌅</div><div class="act-text"><div class="act-name">Sailed the Zambezi at sunset</div><div class="act-desc">Hippos, elephants, crocodiles. The river going gold.</div></div></div>
+        <div class="act-item must"><div class="act-emoji">🦍</div><div class="act-text"><div class="act-name">Trekked to mountain gorillas in Bwindi</div><div class="act-desc">One of 1,000 left on earth. One hour. That's it.</div></div></div>
+      </div>
+
+      <div class="moment-box fade-in">
+        <div class="moment-label">The point of all of it</div>
+        <div class="moment-text">The trips, the animals, the wonders — those are the things you'll talk about. But the conversations we had in between — those are what I built this trip for. You came back different. That was always the plan.</div>
+      </div>
+
+      <div class="closing fade-in" style="padding: 3rem 0 0; text-align:center">
+        <div class="closing-quote">"The world is big and I want to have a good look at it before it gets dark."</div>
+        <div class="closing-cite" style="margin-top:1rem">— John Muir</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+function showTab(id) {
+  // Hide all sections
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+  // Show selected
+  document.getElementById('section-' + id).classList.add('active');
+
+  // Activate correct tab
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {
+    'summary': 0, 'day1': 1, 'day3': 2, 'day6': 3,
+    'day10': 4, 'day12': 5, 'day14': 6
+  };
+  if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+
+  // Scroll to top of nav
+  window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop, behavior: 'smooth' });
+
+  // Trigger fade-ins after brief delay
+  setTimeout(triggerFadeIns, 150);
+}
+
+function triggerFadeIns() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section.active .fade-in').forEach(el => {
+    el.classList.remove('visible');
+    observer.observe(el);
+  });
+}
+
+// Initial fade-ins on load
+window.addEventListener('load', () => {
+  setTimeout(triggerFadeIns, 300);
+});
+
+// Scroll-triggered fade-ins for hero section
+window.addEventListener('scroll', () => {
+  const fadeEls = document.querySelectorAll('.fade-in:not(.visible)');
+  fadeEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
